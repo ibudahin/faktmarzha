@@ -5,10 +5,10 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ФактМаржа — сколько вам остаётся с продажи на Ozon и WB</title>
-<meta name="description" content="Бесплатный калькулятор: комиссия, логистика, хранение, реклама, невыкупы и налог. И разбор фактической прибыли магазина по выгрузке — 1 900 ₽ за 24 часа.">
+<meta name="description" content="Бесплатный калькулятор: комиссия, логистика, хранение, реклама, невыкупы и налог. И разбор фактической прибыли магазина по выгрузке — 3 900 ₽ за 24 часа.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Товар за 2 490 ₽. Вам остаётся 554 ₽.">
-<meta property="og:description" content="Посчитайте реальную маржу с продажи на Ozon/WB — бесплатно. Разбор всего магазина по выгрузке — 1 900 ₽.">
+<meta property="og:description" content="Посчитайте реальную маржу с продажи на Ozon/WB — бесплатно. Разбор всего магазина по выгрузке — 3 900 ₽.">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -160,10 +160,11 @@
           <li>цена, ниже которой продавать нельзя;</li>
           <li>строки, где площадка могла списать лишнее.</li>
         </ul>
-        <div class="price">1 900 ₽ <small>разово, без подписки</small></div>
+        <div class="price">3 900 ₽ <small>разово, без подписки</small></div>
         <div class="cta">
-          <a class="btn" id="buy" href="#buy">Заказать разбор — 1 900 ₽</a>
+          <a class="btn" id="buy" href="#buy">Заказать разбор — 3 900 ₽</a>
         </div>
+        <p class="micro" style="margin-top:6px">Первым пяти — <b>2 900 ₽</b>: промокод <b>FIRST5</b> в окне оплаты.</p>
         <p class="micro" style="margin-top:10px"><a href="sample-report.html">Посмотреть пример отчёта →</a></p>
         <p class="micro" style="margin-top:6px">24 часа. Без доступа к кабинету — только файлы, которые вы выгрузили сами.
           Если в разборе не будет ни одной статьи, которую можно исправить, верну деньги.</p>
@@ -316,7 +317,7 @@ document.addEventListener("change", e => { if (e.target.closest(".card")) render
 $("buy").addEventListener("click", e => {
   e.preventDefault();
   if (CONFIG.paymentUrl) { location.href = CONFIG.paymentUrl; return; }
-  const subject = encodeURIComponent("Заказ разбора ФактМаржа — 1 900 ₽");
+  const subject = encodeURIComponent("Заказ разбора ФактМаржа — 3 900 ₽");
   const body = encodeURIComponent(
     "Здравствуйте! Хочу разбор прибыли магазина.\n\n" +
     "Площадка: Ozon / WB\nМагазин:\nОборот за месяц, примерно:\n\n" +
