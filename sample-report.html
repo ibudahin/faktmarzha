@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разбор прибыли — Тёплый трикотаж</title>
+<style>
+:root{--ink:#111418;--muted:#5b6470;--line:#e5e8ec;--bg:#fbfbfa;--accent:#0e7a5f;
+--accent2:#0b5c47;--bad:#b42318;--warn:#a15c00;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
+BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+header{padding:24px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:18px}
+.logo span{color:var(--accent)}
+.meta{color:var(--muted);font-size:13px}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.03em;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px}
+.card span{font-size:12px;color:var(--muted)}
+.hero{background:#0e1b16;color:#eaf6f1;border-radius:16px;padding:22px;margin:14px 0 22px}
+.hero .muted{color:#9db9ae;font-size:13px}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+@media(max-width:640px){.hero .row{grid-template-columns:1fr}}
+.hero b{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;display:block;line-height:1.1}
+.hero .neg{color:#ff9b8f}
+.hero .pos{color:#8ff0c8}
+h2{font-size:20px;letter-spacing:-.02em;margin:30px 0 10px}
+.fix{margin:0;padding:0;list-style:none}
+.fix li{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);
+border-radius:10px;padding:11px 14px;margin:0 0 8px;font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.tablewrap{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:13px}
+th:nth-child(1),th:nth-child(2),td:nth-child(1),td:nth-child(2){text-align:left}
+thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tbody tr:hover{background:#f7faf8}
+td.neg{color:var(--bad);font-weight:600}
+.name{white-space:normal;min-width:170px;max-width:200px;line-height:1.35}
+.tags{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+.tags b{color:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+ul.plain{padding-left:18px;margin:8px 0}
+ul.plain li{margin:6px 0;font-size:14.5px}
+footer{margin-top:34px;color:var(--muted);font-size:12px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.scroll-hint{display:none}
+@media(max-width:700px){table{display:block;overflow-x:auto}.scroll-hint{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Факт<span>Маржа</span></div>
+  <div class="meta">Ozon · ноябрь 2026 · демо-отчёт</div>
+</header>
+<h1>Разбор прибыли — Тёплый трикотаж</h1>
+<p class="sub">8 SKU · выручка 738 300 ₽ · чистая прибыль
+40 360 ₽ (5,5%)</p>
+
+<div class="hero">
+  <div class="muted">Кабинет покажет сумму к перечислению</div>
+  <div class="row">
+    <div><span class="muted">На счёт до рекламы, себестоимости и налога</span>
+      <b>390 313 ₽</b></div>
+    <div><span class="muted">Чистая прибыль после всех расходов</span>
+      <b class="pos">40 360 ₽</b>
+      <span class="muted">5,5% от выручки</span></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card"><span>Выручка</span><b>738 300 ₽</b></div>
+  <div class="card"><span>Удержания площадки</span><b>347 987 ₽</b></div>
+  <div class="card"><span>Реклама</span><b>88 000 ₽</b></div>
+  <div class="card"><span>Себестоимость</span><b>217 655 ₽</b></div>
+</div>
+
+<h2>Что исправить в первую очередь</h2>
+<ul class="fix"><li><b>Убыточных SKU — 4: «Пальто „Зима“», «Кардиган „Осень“», «Платье „Лён“» и ещё 1.</b> Вместе они съедают 36 177 ₽ прибыли за период. Начните с худшего — «Пальто „Зима“»: −13 745 ₽ за период, −1 374 ₽ с продажи. Цена безубыточности — 13 608 ₽.</li><li><b>Реклама не отбивается.</b> У «Шарф „Плед“» ДРР 24,2% — 9 000 ₽ при выручке 37 250 ₽. Проверьте ставки и отключите кампании с ДРР выше маржи.</li><li><b>Штрафы на 2 500 ₽ без расшифровки</b> — запросите основание в детализации: за что, по какому заказу, не дважды ли.</li></ul>
+
+<h2>Маржа по SKU — худшие сверху</h2>
+<p class="note scroll-hint">Таблица прокручивается вбок →</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Артикул</th><th>Товар</th><th>Шт.</th><th>Прибыль</th><th>Маржа</th>
+<th>Приб./шт</th><th>Безубыт.</th><th>Выручка</th><th>Удержания</th>
+<th>Реклама</th><th>Себест.</th></tr></thead>
+<tbody><tr><td>P-808</td><td class="name">Пальто «Зима»<span class="tags"><b>убыток</b> · <b>комиссия &gt; 30%</b></span></td><td>10</td><td class="neg">−13 745 ₽</td><td>−13,8%</td><td>−1 374 ₽</td><td>13 608 ₽</td><td>99 900 ₽</td><td>66 451 ₽</td><td>8 000 ₽</td><td>33 200 ₽</td></tr><tr><td>C-303</td><td class="name">Кардиган «Осень»<span class="tags"><b>убыток</b> · ДРР &gt; 15% · возвраты &gt; 10% · <b>штрафы</b></span></td><td>18</td><td class="neg">−12 128 ₽</td><td>−16,9%</td><td>−674 ₽</td><td>5 249 ₽</td><td>71 820 ₽</td><td>42 959 ₽</td><td>14 000 ₽</td><td>22 680 ₽</td></tr><tr><td>D-101</td><td class="name">Платье «Лён»<span class="tags"><b>убыток</b> · ДРР &gt; 15% · возвраты &gt; 10%</span></td><td>30</td><td class="neg">−6 565 ₽</td><td>−7,3%</td><td>−219 ₽</td><td>3 403 ₽</td><td>89 700 ₽</td><td>43 183 ₽</td><td>18 000 ₽</td><td>29 700 ₽</td></tr><tr><td>SC-505</td><td class="name">Шарф «Плед»<span class="tags"><b>убыток</b> · ДРР &gt; 15% · логистика &gt; 20%</span></td><td>25</td><td class="neg">−3 739 ₽</td><td>−10,0%</td><td>−150 ₽</td><td>1 803 ₽</td><td>37 250 ₽</td><td>19 004 ₽</td><td>9 000 ₽</td><td>10 750 ₽</td></tr><tr><td>SO-707</td><td class="name">Носки «Тепло»<span class="tags">логистика &gt; 20%</span></td><td>200</td><td>6 159 ₽</td><td>10,3%</td><td>31 ₽</td><td>254 ₽</td><td>59 800 ₽</td><td>31 653 ₽</td><td>2 000 ₽</td><td>16 400 ₽</td></tr><tr><td>H-404</td><td class="name">Шапка «Меринос»</td><td>120</td><td>18 689 ₽</td><td>19,5%</td><td>156 ₽</td><td>579 ₽</td><td>95 880 ₽</td><td>32 438 ₽</td><td>6 000 ₽</td><td>33 000 ₽</td></tr><tr><td>S-202</td><td class="name">Свитер «Облако»</td><td>45</td><td>23 774 ₽</td><td>17,7%</td><td>528 ₽</td><td>2 139 ₽</td><td>134 550 ₽</td><td>53 178 ₽</td><td>16 000 ₽</td><td>33 525 ₽</td></tr><tr><td>HD-606</td><td class="name">Худи «Уют»</td><td>60</td><td>27 915 ₽</td><td>18,7%</td><td>465 ₽</td><td>1 763 ₽</td><td>149 400 ₽</td><td>59 121 ₽</td><td>15 000 ₽</td><td>38 400 ₽</td></tr></tbody>
+</table></div>
+<p class="note">Цена безубыточности — цена, при которой продажа перестаёт приносить убыток
+при текущей структуре расходов. В таблице — факт за период, а не прогноз.
+Налог: 44 298 ₽ — УСН 6% с выручки.</p>
+
+<h2>Где проверить списания</h2>
+<ul class="plain"><li><b>Комиссия 48,0% у «Пальто „Зима“»</b> — 47 952 ₽. Сверьте тариф с категорией: у Ozon комиссия ступенчатая, переход порога цены может менять ставку в разы.</li><li><b>Штрафы 2 500 ₽</b> — в детализации найдите «Обоснование для оплаты» и номер заказа. Если основания нет, это спорная строка.</li><li><b>Возвраты/невыкупы 12 600 ₽ у «Кардиган „Осень“»</b> (17,5% выручки). Проверьте обратную логистику: при низком выкупе она может стоить дороже прямой доставки.</li><li><b>Логистика 26,8% выручки у «Носки „Тепло“»</b> — 16 000 ₽. Сверьте габариты и тариф: объёмный вес часто считают по упаковке, а не по товару.</li></ul>
+
+<h2>Как считали</h2>
+<ul class="plain"><li>Налог: УСН 6% с выручки.</li><li>Себестоимость — закупка + упаковка на единицу, из файла себестоимостей.</li><li>Цена безубыточности = постоянные расходы на единицу ÷ (1 − комиссия% − ДРР% − налог%). Это оценка для текущей структуры расходов, а не бухгалтерский расчёт.</li><li>Не входит: стоимость вашего времени, брак, утилизация, проценты по кредитам, расходы вне маркетплейса.</li><li>Отчёт показывает факт по присланной выгрузке. Если в выгрузке нет строки — её нет и в расчёте.</li></ul>
+
+<script>
+(function(){
+  var w=document.querySelector('.tablewrap'), h=document.querySelector('.scroll-hint');
+  if(!w||!h) return;
+  function sync(){ h.style.display = (w.scrollWidth > w.clientWidth + 1) ? 'block' : 'none'; }
+  sync();
+  window.addEventListener('resize', sync);
+})();
+</script>
+<footer>Демо-отчёт на вымышленных данных магазина одежды. Расчёт сделан скриптом
+analyze.py по выгрузке за период; каждая цифра раскрывается до строки выгрузки.
+Это не бухгалтерская и не налоговая консультация.</footer>
+</div>
+</body>
+</html>

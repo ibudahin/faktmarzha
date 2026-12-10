@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ФактМаржа — сколько вам остаётся с продажи на Ozon и WB</title>
+<meta name="description" content="Бесплатный калькулятор: комиссия, логистика, хранение, реклама, невыкупы и налог. И разбор фактической прибыли магазина по выгрузке — 1 900 ₽ за 24 часа.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Товар за 2 490 ₽. Вам остаётся 554 ₽.">
+<meta property="og:description" content="Посчитайте реальную маржу с продажи на Ozon/WB — бесплатно. Разбор всего магазина по выгрузке — 1 900 ₽.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7a5f'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3E%D0%A4%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#111418; --muted:#5b6470; --line:#e5e8ec; --bg:#fbfbfa;
+    --accent:#0e7a5f; --accent-ink:#0b5c47; --bad:#b42318; --warn:#a15c00; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:18px}
+  .logo span{color:var(--accent)}
+  header nav{display:flex;gap:16px;font-size:13.5px}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--ink)}
+  @media(max-width:560px){header nav{display:none}}
+  h1{font-size:clamp(30px,4.6vw,48px);line-height:1.07;letter-spacing:-.035em;margin:28px 0 12px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--muted);font-size:18px;max-width:54ch;margin:0 0 26px}
+  .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;
+    font:15px/1.3 inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #cfe9dd;border-color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+  .out{margin-top:16px;padding:16px;border-radius:12px;background:#f3f8f5;border:1px solid #d9ece3}
+  .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .big.neg{color:var(--bad)}
+  .big small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px}
+  td{padding:6px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:0;font-weight:600}
+  .cab{font-size:12.5px;color:var(--muted);margin:10px 0 0;padding:8px 10px;background:#fff;border:1px dashed var(--line);border-radius:8px}
+  .cta{margin:26px 0 8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:14px 22px;border-radius:12px;font-weight:600;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--accent-ink)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .micro{font-size:13px;color:var(--muted);max-width:48ch}
+  .micro a{color:var(--accent)}
+  h2{font-size:22px;letter-spacing:-.02em;margin:36px 0 10px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 0}
+  @media(max-width:700px){.steps{grid-template-columns:1fr}}
+  .vsteps{grid-template-columns:1fr;gap:8px;margin-top:12px}
+  .vsteps .step{padding:10px 12px}
+  .vsteps .step b{font-size:14px;margin-bottom:2px}
+  .vsteps .step p{font-size:13px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .step b{display:block;margin-bottom:4px;font-size:15px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  footer{margin:42px 0 30px;color:var(--muted);font-size:12px;line-height:1.6}
+  footer a{color:var(--muted)}
+  .badge{display:inline-block;font-size:12px;color:var(--accent-ink);background:#e8f4ee;
+    padding:4px 9px;border-radius:999px;margin:6px 0 0;font-weight:600}
+  .offer h2{margin-top:0}
+  .offer ul{margin:10px 0 16px;padding-left:18px;font-size:14px;color:#2b3138}
+  .offer li{margin:5px 0}
+  .price{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .price small{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+  details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .lead{color:var(--muted);font-size:15px;max-width:60ch}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+  @media(max-width:600px){.compare{grid-template-columns:1fr}}
+  .compare div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .compare b{display:block;font-size:13px;margin-bottom:2px}
+  .compare span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Факт<span>Маржа</span></div>
+    <nav>
+      <a href="#calc">Калькулятор</a>
+      <a href="sample-report.html">Пример отчёта</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </header>
+
+  <span class="badge">Бесплатный калькулятор — без регистрации</span>
+  <h1>Товар за 2 490 ₽.<br><em>Вам остаётся 554 ₽.</em></h1>
+  <p class="sub">Посчитайте, сколько на самом деле останется с продажи на Ozon или WB:
+    комиссия, логистика, хранение, реклама, невыкупы и налог — до того, как платить за рекламу.</p>
+
+  <div class="grid" id="calc">
+    <div class="card">
+      <div class="row">
+        <div><label for="price">Цена продажи, ₽</label><input id="price" type="text" inputmode="decimal" value="2 490"></div>
+        <div><label for="cogs">Себестоимость + упаковка, ₽</label><input id="cogs" type="text" inputmode="decimal" value="700"></div>
+      </div>
+      <div class="row">
+        <div><label for="comm">Комиссия площадки, %</label><input id="comm" type="text" inputmode="decimal" value="22">
+          <p class="hint">Возьмите точную ставку из отчёта — она зависит от категории и цены.</p></div>
+        <div><label for="log">Логистика, ₽</label><input id="log" type="text" inputmode="decimal" value="200">
+          <p class="hint">Доставка до клиента + последняя миля + обработка.</p></div>
+      </div>
+      <div class="row">
+        <div><label for="storage">Хранение, ₽</label><input id="storage" type="text" inputmode="decimal" value="30"></div>
+        <div><label for="ads">Реклама (ДРР), %</label><input id="ads" type="text" inputmode="decimal" value="10">
+          <p class="hint">Доля рекламных расходов от выручки.</p></div>
+      </div>
+      <div class="row">
+        <div><label for="returns">Доля невыкупа, %</label><input id="returns" type="text" inputmode="decimal" value="10">
+          <p class="hint">10% = каждый десятый заказ не выкупают.</p></div>
+        <div><label for="returnlog">Логистика возврата, ₽</label><input id="returnlog" type="text" inputmode="decimal" value="200">
+          <p class="hint">Туда и обратно, за один невыкуп.</p></div>
+      </div>
+      <div class="row">
+        <div><label for="acq">Эквайринг, %</label><input id="acq" type="text" inputmode="decimal" value="1.5">
+          <p class="hint">У Ozon — отдельная строка. У WB обычно уже в комиссии: поставьте 0.</p></div>
+        <div><label for="tax">Налог</label>
+          <select id="tax">
+            <option value="usn6" selected>УСН 6% с выручки</option>
+            <option value="usn15">УСН 15% с прибыли</option>
+            <option value="none">Не учитывать</option>
+          </select></div>
+      </div>
+
+      <div class="out">
+        <div style="font-size:13px;color:var(--muted)">Вам остаётся с продажи</div>
+        <div class="big" id="net">—</div>
+        <div class="hint" id="margin">—</div>
+        <table id="breakdown"></table>
+        <p class="cab" id="cab">—</p>
+      </div>
+      <p class="hint" id="breakeven"></p>
+    </div>
+
+    <div>
+      <div class="card offer" style="margin-bottom:16px">
+        <h2>Разбор всего магазина за месяц</h2>
+        <p class="sub" style="font-size:15px;margin-bottom:12px">Пришлите выгрузку за месяц и себестоимости. Через 24 часа получите отчёт: реальная прибыль по каждому SKU, цена безубыточности, топ утечек и списания, которые стоит проверить.</p>
+        <ul>
+          <li>прибыль после комиссий, логистики, возвратов, рекламы и налога;</li>
+          <li>какие SKU убыточны и сколько они съедают;</li>
+          <li>цена, ниже которой продавать нельзя;</li>
+          <li>строки, где площадка могла списать лишнее.</li>
+        </ul>
+        <div class="price">1 900 ₽ <small>разово, без подписки</small></div>
+        <div class="cta">
+          <a class="btn" id="buy" href="#buy">Заказать разбор — 1 900 ₽</a>
+        </div>
+        <p class="micro" style="margin-top:10px"><a href="sample-report.html">Посмотреть пример отчёта →</a></p>
+        <p class="micro" style="margin-top:6px">24 часа. Без доступа к кабинету — только файлы, которые вы выгрузили сами.
+          Если в разборе не будет ни одной статьи, которую можно исправить, верну деньги.</p>
+      </div>
+      <div class="steps vsteps">
+        <div class="step"><b>1. Выгрузка</b><p>Отчёт о реализации за месяц из кабинета Ozon или WB.</p></div>
+        <div class="step"><b>2. Себестоимости</b><p>Закупка и упаковка по артикулам — таблицей или списком.</p></div>
+        <div class="step"><b>3. Разбор</b><p>PDF + Excel через 24 часа. Без созвонов.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Кабинет показывает не прибыль</h2>
+  <p class="lead">«К перечислению» — это выручка минус удержания площадки. Из неё ещё нужно заплатить за рекламу, закупку и налог. Обычно именно на этом шаге и выясняется, что бестселлер работает в минус.</p>
+  <div class="compare">
+    <div><b>Что видно в кабинете</b><span>Выручка, комиссия, логистика, возвраты — сумма к перечислению.</span></div>
+    <div><b>Что нужно знать</b><span>Сколько осталось после рекламы, себестоимости и налога — по каждому артикулу.</span></div>
+  </div>
+
+  <h2 id="why">Почему это не очередной дашборд</h2>
+  <div class="steps">
+    <div class="step"><b>Факт, а не прогноз</b><p>Считаю по вашим выгрузкам: ваши комиссии, ваши возвраты, ваша себестоимость. Не «средняя маржа по категории».</p></div>
+    <div class="step"><b>Без доступа к кабинету</b><p>Только файлы, которые вы выгрузили сами. Имена и адреса покупателей можно удалить перед отправкой.</p></div>
+    <div class="step"><b>Формула открыта</b><p>Каждая цифра раскрывается до строки отчёта. Если не сойдётся с вашей таблицей — разберём и пересчитаем.</p></div>
+  </div>
+
+  <h2 id="faq">Вопросы</h2>
+  <details><summary>У меня уже есть MPStats / HiSeller / бот, который считает прибыль</summary>
+    <p>Они показывают прогноз или аналитику рынка. Я собираю факт по вашим закрывающим отчётам: с вашими возвратами и невыкупами, вашей себестоимостью и вашим налогом. Плюс отдельно смотрю строки, где списание выглядит спорным.</p></details>
+  <details><summary>Что именно нужно прислать?</summary>
+    <p>Отчёт о реализации за месяц (Ozon: «Финансы → Отчёты»; WB: «Отчёты → Отчёт по реализации») и таблицу себестоимостей: артикул → закупка + упаковка. Если есть детализация по заказам — пришлите, будет точнее.</p></details>
+  <details><summary>Сколько ждать и в каком виде?</summary>
+    <p>24 часа, максимум 48. На выходе PDF с выводами и Excel с расчётом по каждому SKU. Без созвонов и голосовых.</p></details>
+  <details><summary>А если у меня мало продаж?</summary>
+    <p>Если меньше 30 продаж в месяц, разбор вряд ли окупится: выводы будут шумными. Напишите — скажу честно, есть ли смысл.</p></details>
+  <details><summary>Это безопасно?</summary>
+    <p>Доступа к кабинету не прошу. Вы выгружаете файл сами и присылаете его в Telegram или на почту. Перед отправкой можно удалить имена, телефоны и адреса — для расчёта они не нужны.</p></details>
+
+  <p class="micro" style="margin-top:18px">Вопрос до оплаты? Telegram <a href="https://t.me/ibudahin">@ibudahin</a> или <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a> — отвечаю я, не поддержка.</p>
+
+  <footer>
+    Калькулятор считает оценку: комиссия, логистика, хранение, ДРР, невыкуп, эквайринг и налог — по вашим цифрам.
+    Формула: цена − комиссия − логистика − хранение − реклама − стоимость невыкупа − эквайринг − налог − себестоимость.
+    Налог УСН 6% — с выручки; УСН 15% — с прибыли, но не меньше 1% выручки.
+    Не учитываются: ваше время, брак, утилизация, проценты по кредитам.
+    Это оценка, а не бухгалтерская или налоговая консультация. Ставки проверяйте в своём кабинете: они зависят от категории и цены.
+  </footer>
+</div>
+
+<script>
+const CONFIG = {
+  // Ссылка на карточку Lava.top в рублях. Пока пусто — кнопка ведёт на почту.
+  // Как создать карточку: оплата.md. Пример: "https://app.lava.top/products/<id>"
+  paymentUrl: "https://app.lava.top/products/3fb56c16-5c2e-4a32-a4e0-7136696dc3a1?currency=RUB",
+  telegram: "ibudahin",
+  email: "ibudahin@gmail.com"
+};
+
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 0});
+const money = v => {
+  const r = Math.round(v);
+  if (Math.abs(r) < 1) return "0 ₽";
+  return (r < 0 ? "−" : "") + nf.format(Math.abs(r)) + " ₽";
+};
+const num = id => {
+  const s = ($(id).value || "").replace(/\s/g, "").replace(",", ".").replace(/[^\d.\-]/g, "");
+  const v = parseFloat(s);
+  return isNaN(v) ? 0 : v;
+};
+
+function calc(v) {
+  const commission = v.price * v.comm / 100;
+  const ads = v.price * v.ads / 100;
+  const acquiring = v.price * v.acq / 100;
+  const r = Math.min(Math.max(v.returns, 0), 95) / 100;
+  const returnCost = r >= 1 ? 0 : (r / (1 - r)) * v.returnlog;
+  const costsBeforeTax = commission + v.log + v.storage + ads + returnCost + acquiring + v.cogs;
+  let tax = 0;
+  if (v.tax === "usn6") tax = v.price * 0.06;
+  else if (v.tax === "usn15") tax = Math.max((v.price - costsBeforeTax) * 0.15, v.price * 0.01);
+  const net = v.price - costsBeforeTax - tax;
+  const cab = v.price - commission - v.log - v.storage - returnCost - acquiring;
+  return {commission, ads, acquiring, returnCost, tax, net, cab};
+}
+
+function values() {
+  return {
+    price: num("price"), cogs: num("cogs"), comm: num("comm"),
+    log: num("log"), storage: num("storage"), ads: num("ads"),
+    returns: num("returns"), returnlog: num("returnlog"),
+    acq: num("acq"), tax: $("tax").value
+  };
+}
+
+function netAt(price, base) {
+  return calc(Object.assign({}, base, {price: price})).net;
+}
+
+function breakeven(base) {
+  if (netAt(0, base) >= 0) return 0;
+  let lo = 0, hi = 1000000;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (netAt(mid, base) >= 0) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+
+function render() {
+  const v = values();
+  const c = calc(v);
+  const el = $("net");
+  el.textContent = money(c.net);
+  el.classList.toggle("neg", c.net < -0.5);
+  const margin = v.price ? c.net / v.price * 100 : 0;
+  const be = breakeven(v);
+  $("margin").textContent = v.price
+    ? margin.toFixed(1).replace(".", ",") + "% от цены"
+    : "Введите цену";
+  $("breakeven").textContent = be > 0 && v.price
+    ? "Цена безубыточности: " + money(be) + " — ниже неё каждая продажа в минус."
+    : "";
+
+  const rows = [
+    ["Выручка", v.price],
+    ["Комиссия площадки", -c.commission],
+    ["Логистика", -v.log],
+    ["Хранение", -v.storage],
+    ["Реклама", -c.ads],
+    ["Невыкупы", -c.returnCost],
+    ["Эквайринг", -c.acquiring]
+  ];
+  if (c.tax > 0) rows.push(["Налог", -c.tax]);
+  rows.push(["Себестоимость", -v.cogs]);
+  rows.push(["Остаётся", c.net]);
+
+  $("breakdown").innerHTML = rows.map(([k, val], i) =>
+    `<tr${i === rows.length - 1 ? ' style="border-top:1px solid #cfe9dd"' : ''}><td>${k}</td><td>${money(val)}</td></tr>`
+  ).join("");
+
+  $("cab").textContent = v.price
+    ? "Кабинет покажет " + money(c.cab) + " — до рекламы, закупки и налога."
+    : "";
+}
+
+document.addEventListener("input", e => { if (e.target.closest(".card")) render(); });
+document.addEventListener("change", e => { if (e.target.closest(".card")) render(); });
+
+$("buy").addEventListener("click", e => {
+  e.preventDefault();
+  if (CONFIG.paymentUrl) { location.href = CONFIG.paymentUrl; return; }
+  const subject = encodeURIComponent("Заказ разбора ФактМаржа — 1 900 ₽");
+  const body = encodeURIComponent(
+    "Здравствуйте! Хочу разбор прибыли магазина.\n\n" +
+    "Площадка: Ozon / WB\nМагазин:\nОборот за месяц, примерно:\n\n" +
+    "Пришлю выгрузку и себестоимости в ответ.");
+  location.href = "mailto:" + CONFIG.email + "?subject=" + subject + "&body=" + body;
+});
+
+render();
+</script>
+</body>
+</html>
