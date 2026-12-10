@@ -90,6 +90,19 @@
   .compare b{display:block;font-size:13px;margin-bottom:2px}
   .compare span{font-size:13px;color:var(--muted)}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115006050', 'ym');
+
+    ym(115006050, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115006050" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <div class="wrap">
@@ -224,6 +237,8 @@ const CONFIG = {
   email: "ibudahin@gmail.com"
 };
 
+const goal = n => { try { if (window.ym) window.ym(115006050, 'reachGoal', n); } catch (e) {} };
+
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 0});
 const money = v => {
@@ -312,12 +327,18 @@ function render() {
     : "";
 }
 
-document.addEventListener("input", e => { if (e.target.closest(".card")) render(); });
+let calcGoalSent = false;
+document.addEventListener("input", e => {
+  if (e.target.closest(".card")) {
+    render();
+    if (!calcGoalSent) { calcGoalSent = true; goal("calc_used"); }
+  }
+});
 document.addEventListener("change", e => { if (e.target.closest(".card")) render(); });
 
 $("buy").addEventListener("click", e => {
   e.preventDefault();
-  if (CONFIG.paymentUrl) { location.href = CONFIG.paymentUrl; return; }
+  if (CONFIG.paymentUrl) { goal("pay"); location.href = CONFIG.paymentUrl; return; }
   const subject = encodeURIComponent("Заказ разбора ФактМаржа — 3 900 ₽");
   const body = encodeURIComponent(
     "Здравствуйте! Хочу разбор прибыли магазина.\n\n" +
