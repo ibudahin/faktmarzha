@@ -338,7 +338,7 @@ document.addEventListener("change", e => { if (e.target.closest(".card")) render
 
 $("buy").addEventListener("click", e => {
   e.preventDefault();
-  if (CONFIG.paymentUrl) { goal("pay"); location.href = CONFIG.paymentUrl; return; }
+  if (CONFIG.paymentUrl) { goal("pay"); setTimeout(() => { location.href = CONFIG.paymentUrl; }, 300); return; }
   const subject = encodeURIComponent("Заказ разбора ФактМаржа — 3 900 ₽");
   const body = encodeURIComponent(
     "Здравствуйте! Хочу разбор прибыли магазина.\n\n" +
