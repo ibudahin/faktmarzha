@@ -234,10 +234,71 @@ const CONFIG = {
   // Как создать карточку: оплата.md. Пример: "https://app.lava.top/products/<id>"
   paymentUrl: "https://app.lava.top/products/3fb56c16-5c2e-4a32-a4e0-7136696dc3a1?currency=RUB",
   telegram: "ibudahin",
-  email: "ibudahin@gmail.com"
+  email: "ibudahin@gmail.com",
+  site: "faktmarzha"
 };
 
-const goal = n => { try { if (window.ym) window.ym(115006050, 'reachGoal', n); } catch (e) {} };
+/* ---------- UTM ----------
+   Правило: utm_source = канал (pikabu, mp_forum, telegram, vc, email...).
+   1) Метки берём из URL, если они есть.
+   2) Если меток нет — определяем источник по referrer: так считаются
+      уже опубликованные ссылки без меток (Пикабу, форум, Telegram).
+   3) Метки запоминаем в sessionStorage и добавляем в ссылку на кассу Lava,
+      чтобы платёж можно было сопоставить с каналом. */
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const REFERRERS = [
+  [/pikabu\.ru/i, "pikabu"],
+  [/mp-forum\.ru/i, "mp_forum"],
+  [/t\.me|telegram|tg\.me/i, "telegram"],
+  [/vc\.ru/i, "vc"],
+  [/dzen\.ru|zen\.yandex/i, "dzen"],
+  [/vk\.com|vk\.ru/i, "vk"],
+  [/avito\.ru/i, "avito"],
+  [/ozon\.ru/i, "ozon"],
+  [/wildberries|wb\.ru/i, "wb"],
+  [/yandex\.|ya\.ru/i, "yandex"],
+  [/google\./i, "google"]
+];
+const cleanUtm = v => (v || "").toString().toLowerCase()
+  .replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+
+function utmParams() {
+  const q = new URLSearchParams(location.search);
+  const out = {};
+  UTM_KEYS.forEach(k => { const v = cleanUtm(q.get(k)); if (v) out[k] = v; });
+  if (!out.utm_source) {
+    let stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem("fm_utm") || "{}") || {}; } catch (e) {}
+    if (stored && stored.utm_source) return stored;
+    const ref = document.referrer || "";
+    const hit = REFERRERS.find(pair => pair[0].test(ref));
+    out.utm_source = hit ? hit[1] : "direct";
+    out.utm_medium = hit ? "referral" : "none";
+  }
+  if (!out.utm_medium) out.utm_medium = "referral";
+  if (!out.utm_campaign) out.utm_campaign = CONFIG.site;
+  try { sessionStorage.setItem("fm_utm", JSON.stringify(out)); } catch (e) {}
+  return out;
+}
+
+const UTM = utmParams();
+
+function withUtm(url) {
+  try {
+    const u = new URL(url, location.href);
+    Object.keys(UTM).forEach(k => u.searchParams.set(k, UTM[k]));
+    return u.toString();
+  } catch (e) { return url; }
+}
+
+const PAY_URL = CONFIG.paymentUrl ? withUtm(CONFIG.paymentUrl) : "";
+
+const goal = (n, p) => { try { if (window.ym) window.ym(115006050, 'reachGoal', n, p); } catch (e) {} };
+
+// Канал визита — в параметры визита Метрики («Параметры визитов» → channel).
+try { if (window.ym) window.ym(115006050, 'params', {channel: UTM.utm_source, campaign: UTM.utm_campaign || ""}); } catch (e) {}
+
+window.FM = {UTM: UTM, PAY_URL: PAY_URL};
 
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat("ru-RU", {maximumFractionDigits: 0});
@@ -338,13 +399,24 @@ document.addEventListener("change", e => { if (e.target.closest(".card")) render
 
 $("buy").addEventListener("click", e => {
   e.preventDefault();
-  if (CONFIG.paymentUrl) { goal("pay"); setTimeout(() => { location.href = CONFIG.paymentUrl; }, 300); return; }
+  if (PAY_URL) {
+    goal("pay", {channel: UTM.utm_source, medium: UTM.utm_medium,
+                  campaign: UTM.utm_campaign, content: UTM.utm_content || ""});
+    setTimeout(() => { location.href = PAY_URL; }, 300);
+    return;
+  }
   const subject = encodeURIComponent("Заказ разбора ФактМаржа — 3 900 ₽");
   const body = encodeURIComponent(
     "Здравствуйте! Хочу разбор прибыли магазина.\n\n" +
     "Площадка: Ozon / WB\nМагазин:\nОборот за месяц, примерно:\n\n" +
     "Пришлю выгрузку и себестоимости в ответ.");
   location.href = "mailto:" + CONFIG.email + "?subject=" + subject + "&body=" + body;
+});
+
+// Клики «написать мне» — чтобы было видно, какой канал даёт вопросы, а не только заходы.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="https://t.me"], a[href^="mailto:"]');
+  if (a) goal("contact", {channel: UTM.utm_source, medium: UTM.utm_medium});
 });
 
 render();
